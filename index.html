@@ -258,10 +258,11 @@ try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',
 @keyframes br-teks{from{background-position:100% 0}to{background-position:-66.7% 0}}
 @media (prefers-reduced-motion:reduce){.brand img,.brand b{animation:none}}
 </style>
+<style>.row:has(>div>#bungaBox){display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));align-items:start}.row:has(>div>#bungaBox)>div{min-width:0}.row:has(>div>#bungaBox)>.hidden{display:none}.row:has(>div>#bungaBox) input,.row:has(>div>#bungaBox) select{width:100%;box-sizing:border-box;height:44px}</style>
 </head>
 <body>
 
-<div id="bootwarn" style="position:fixed;top:0;left:0;right:0;z-index:1000;background:#b91c1c;color:#fff;padding:10px 14px;font:13px Segoe UI,Arial,sans-serif">⚠ Skrip aplikasi belum berjalan (v2026.12.29-74). Muat ulang dengan Ctrl+Shift+R. Jika tetap muncul: pastikan index.html terbaru sudah diunggah lengkap ke GitHub.</div>
+<div id="bootwarn" style="position:fixed;top:0;left:0;right:0;z-index:1000;background:#b91c1c;color:#fff;padding:10px 14px;font:13px Segoe UI,Arial,sans-serif">⚠ Skrip aplikasi belum berjalan (v2026.12.29-76). Muat ulang dengan Ctrl+Shift+R. Jika tetap muncul: pastikan index.html terbaru sudah diunggah lengkap ke GitHub.</div>
 <div id="splash" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--muted);font:600 18px Segoe UI,Arial,sans-serif;z-index:40">Memuat…</div>
 <div id="login" class="hidden">
   <form class="login-box" id="loginForm" autocomplete="on">
@@ -307,7 +308,7 @@ try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',
       </div>
     </nav>
     <div class="sfoot" hidden>
-      <small style="opacity:.6;font-size:10px">v2026.12.29-74</small>
+      <small style="opacity:.6;font-size:10px">v2026.12.29-76</small>
       <div class="who">👤 <span id="uname"></span><small id="mode"></small></div>
     </div>
   </aside>
@@ -361,7 +362,7 @@ try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',
             <div id="fKatWrap"><label>Kategori</label><select id="fKat" required></select></div>
             <div id="fSubWrap" class="hidden"><label>Sub Kategori</label><select id="fSub"></select></div>
             <div id="fSumberWrap"><label>Sumber Dana</label><select id="fSumber" required></select></div>
-            <div><label>Nominal (Rp)</label><input type="text" id="fNom" inputmode="decimal" autocomplete="off" placeholder="0 (koma untuk desimal)" required></div>
+            <div><label>Nominal (Rp)</label><input type="text" id="fNom" inputmode="decimal" autocomplete="off" placeholder="0 (koma untuk desimal)" required><div id="bungaBox" class="hidden" style="margin-top:10px"><label>Bayar Bunga (Rp) — opsional</label><input id="fBunga" data-money inputmode="decimal" autocomplete="off" placeholder="0"><p id="bungaNote" style="font-size:12px;color:var(--muted);margin-top:6px"></p></div></div>
           </div>
           <div class="row hidden" id="trRow">
             <div><label>Dari Sumber Dana</label><select id="fDari"></select></div>
@@ -378,7 +379,6 @@ try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',
             <div class="row hidden" id="utangNew"><div><label>Nama Pihak</label><input id="fPihak" maxlength="40"></div><div><label>Jatuh Tempo (opsional)</label><input type="date" id="fJt"></div></div>
             <div class="row hidden" id="asetNew"><div><label>Nama Aset</label><input id="fNamaAset" maxlength="40" placeholder="Contoh: Emas 10 gram"></div><div><label>Jenis Aset</label><select id="fJenisAset"></select></div></div>
             <p id="utangNote" style="font-size:12px;color:var(--muted);margin-top:6px"></p>
-<div id="bungaBox" class="hidden" style="margin-top:10px"><label>Bayar Bunga (Rp) — opsional</label><input id="fBunga" data-money inputmode="decimal" autocomplete="off" placeholder="0"><p id="bungaNote" style="font-size:12px;color:var(--muted);margin-top:6px"></p></div>
           </div>
           <label>Keterangan</label><input id="fKet" maxlength="200" placeholder="Contoh: Gaji bulan November">
           <div class="row" style="margin-top:16px"><button class="btn green" id="fSave" type="submit">💾 Simpan</button><button type="button" class="btn ghost hidden" id="fCancel">Batal Edit</button></div>
